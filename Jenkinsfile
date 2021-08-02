@@ -68,5 +68,12 @@ pipeline {
         echo "PERSON = ${PERSON}"
       }
     }
+
+    stage('Compile') {
+      steps {
+        sh 'mvn clean'
+      }
+    }
+
   }
 }
