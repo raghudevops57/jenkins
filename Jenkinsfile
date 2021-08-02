@@ -86,5 +86,11 @@ pipeline {
       }
     }
 
+    stage('Three') {
+      steps {
+        echo 'Three'
+      }
+    }
+
   }
 }
