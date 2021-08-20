@@ -6,7 +6,7 @@ def call() {
 
       stage('Compile Package') {
         steps {
-          echo "Compile Package"
+          sh "mvn clean package"
         }
       }
 

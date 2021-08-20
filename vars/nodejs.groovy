@@ -6,7 +6,7 @@ def call() {
 
       stage('Download NodeJS Dependencies') {
         steps {
-          echo "Download Dependencies"
+          sh "npm install"
         }
       }
 
