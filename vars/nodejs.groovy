@@ -4,7 +4,7 @@ def call() {
 
     stages {
 
-      stage('Download Dependencies') {
+      stage('Download NodeJS Dependencies') {
         steps {
           echo "Download Dependencies"
         }
