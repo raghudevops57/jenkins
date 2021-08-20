@@ -10,12 +10,6 @@ def call() {
         }
       }
 
-      stage('Test') {
-        steps {
-          echo "Download Dependencies"
-        }
-      }
-
       stage('Find Bugs') {
         steps {
           echo "Find Bugs"
