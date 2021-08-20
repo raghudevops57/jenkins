@@ -12,7 +12,7 @@ def call() {
 
       stage('Find Bugs') {
         steps {
-          echo "Find Bugs"
+          bugs.check_bugs()
         }
       }
 
