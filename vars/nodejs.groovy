@@ -12,7 +12,9 @@ def call() {
 
       stage('Find Bugs') {
         steps {
-          bugs.check_bugs()
+          script {
+            bugs.check_bugs()
+          }
         }
       }
 
