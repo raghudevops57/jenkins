@@ -1,3 +1,3 @@
 def check_bugs() {
-  print "Checking Bugs"
+  sh "sonar-scanner -Dsonar.projectKey=cart -Dsonar.sources=."
 }
