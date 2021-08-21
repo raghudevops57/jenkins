@@ -7,7 +7,7 @@ def call(String COMPONENT) {
       stage('Find Bugs') {
         steps {
           script {
-            bugs.check_bugs()
+            bugs.check_bugs(COMPONENT)
           }
         }
       }
