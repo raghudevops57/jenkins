@@ -6,10 +6,9 @@ def call(String COMPONENT) {
 
       stage('Find Bugs') {
         steps {
-          sh "echo ${COMPONENT}"
-//          script {
-//            bugs.check_bugs()
-//          }
+          script {
+            bugs.check_bugs()
+          }
         }
       }
 
