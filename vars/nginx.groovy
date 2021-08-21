@@ -1,28 +1,54 @@
-def call() {
-  pipeline {
-    agent any
+//def call() {
+//  pipeline {
+//    agent any
+//
+//    stages {
+//
+//      stage('Find Bugs') {
+//        steps {
+//          echo "Find Bugs"
+//        }
+//      }
+//
+//      stage('Test Cases') {
+//        steps {
+//          echo "Test Cases"
+//        }
+//      }
+//
+//    }
+//
+//    post {
+//      always {
+//        cleanWs()
+//      }
+//    }
+//
+//  }
+//}
 
-    stages {
-
-      stage('Find Bugs') {
-        steps {
-          echo "Find Bugs"
+def call(int buildNumber) {
+  if (buildNumber % 2 == 0) {
+    pipeline {
+      agent any
+      stages {
+        stage('Even Stage') {
+          steps {
+            echo "The build number is even"
+          }
         }
       }
-
-      stage('Test Cases') {
-        steps {
-          echo "Test Cases"
+    }
+  } else {
+    pipeline {
+      agent any
+      stages {
+        stage('Odd Stage') {
+          steps {
+            echo "The build number is odd"
+          }
         }
       }
-
     }
-
-    post {
-      always {
-        cleanWs()
-      }
-    }
-
   }
 }
