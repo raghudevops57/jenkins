@@ -1,3 +1,3 @@
 def check_bugs() {
-  sh "sonar-scanner -Dsonar.projectKey=cart -Dsonar.sources=. -Dsonar.host.url=http://172.31.14.43:9000"
+  sh "sonar-scanner -Dsonar.projectKey=cart -Dsonar.sources=. -Dsonar.host.url=http://172.31.14.43:9000 -Dsonar.login=a31cadb370c8d8a852efa17af11b87cd1aef67bb"
 }
