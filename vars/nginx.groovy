@@ -25,9 +25,7 @@ def call(String COMPONENT) {
 
       stage('Publish Artifacts') {
         when {
-          expression {
-            return !isVersionTag(readCurrentTag())
-          }
+          expression { BRANCH_NAME ==~ "*/tags/*" }
         }
 
         steps {
