@@ -26,7 +26,13 @@ def call(String COMPONENT) {
       stage('Publish Artifacts') {
         when { expression { sh([returnStdout: true, script: 'echo ${GIT_BRANCH} | grep tags || true' ]) } }
         steps {
-          echo "Publish Artifacts"
+          sh """
+            gitTag=`echo ${GIT_BRANCH} | awk -F / '{print \$NF}'`
+            cd static
+            zip -r ../${COMPONENT}-\${gitTag}.zip *
+            cd ..
+            curl -v -u ${NEXUS} --upload-file ${COMPONENT}-\${gitTag}.zip http://172.31.13.136:8081/repository/${COMPONENT}/${COMPONENT}-\${gitTag}.zip
+          """
         }
       }
 
