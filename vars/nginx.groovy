@@ -23,6 +23,13 @@ def call(String COMPONENT) {
         }
       }
 
+      stage('Publish Artifacts') {
+        when { buildingTag() }
+        steps {
+          echo "Publish Artifacts"
+        }
+      }
+
     }
 
     post {
