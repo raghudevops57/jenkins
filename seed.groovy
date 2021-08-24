@@ -44,6 +44,9 @@ for (i in 0..count) {
             'hudson.plugins.git.BranchSpec' {
               'name'('*/main')
             }
+            'hudson.plugins.git.BranchSpec' {
+              'name'('*/tags/*')
+            }
           }
         }
         'scriptPath'('Jenkinsfile')
