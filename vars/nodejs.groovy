@@ -36,7 +36,7 @@ def call(String COMPONENT) {
         steps {
           sh """
             gitTag=`echo ${GIT_BRANCH} | awk -F / '{print \$NF}'`
-            zip -r ${COMPONENT}-${gitTag}.zip node_modules server.js 
+            zip -r ${COMPONENT}-\${gitTag}.zip node_modules server.js 
           """
         }
       }
