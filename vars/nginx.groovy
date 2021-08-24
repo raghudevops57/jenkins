@@ -24,7 +24,12 @@ def call(String COMPONENT) {
       }
 
       stage('Publish Artifacts') {
-        when { buildingTag() }
+        when {
+          expression {
+            return !isVersionTag(readCurrentTag())
+          }
+        }
+
         steps {
           echo "Publish Artifacts"
         }
