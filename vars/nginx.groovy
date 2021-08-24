@@ -3,8 +3,9 @@ def call(String COMPONENT) {
     agent any
 
     environment {
-      SQ_TOKEN = credentials("SQ_TOKEN")
-      SQ_LOGIN = credentials("SQ_LOGIN")
+      SQ_TOKEN  = credentials("SQ_TOKEN")
+      SQ_LOGIN  = credentials("SQ_LOGIN")
+      NEXUS     = credentials("NEXUS")
     }
     stages {
 
