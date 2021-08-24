@@ -19,7 +19,7 @@ def call(String COMPONENT) {
 
       stage('Test Cases') {
         steps {
-          echo "Test Cases"
+          sh 'env'
         }
       }
 
