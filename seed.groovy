@@ -56,7 +56,7 @@ for (i in 0..count) {
   }
 }
 
-pipelineJob('VPC') {
+pipelineJob('Create Infra') {
   configure { flowdefinition ->
     flowdefinition << delegate.'definition'(class:'org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition',plugin:'workflow-cps') {
       'scm'(class:'hudson.plugins.git.GitSCM',plugin:'git') {
@@ -71,7 +71,7 @@ pipelineJob('VPC') {
           }
         }
       }
-      'scriptPath'('vpc/Jenkinsfile')
+      'scriptPath'('Jenkinsfile')
       'lightweight'(true)
     }
   }
