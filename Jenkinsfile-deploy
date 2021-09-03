@@ -1,0 +1,23 @@
+pipeline {
+  agent any
+
+  parameters {
+    string(name: 'COMPONENT', defaultValue: '', description: 'Enter Component')
+    string(name: 'APP_VERSION', defaultValue: '', description: 'Enter App Version')
+  }
+
+  stages {
+
+    stage('Deployment') {
+      steps{
+        sh '''
+          git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/${COMPONENT}
+          cd ${COMPONENT}/terraform-mutable 
+          ls -ltr
+        '''
+      }
+    }
+
+  }
+
+}
