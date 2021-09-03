@@ -13,8 +13,9 @@ pipeline {
       steps{
         sh '''
           git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/${COMPONENT}
-          cd ${COMPONENT}/terraform-mutable 
-          ls -ltr
+          cd ${COMPONENT}/terraform-mutable
+          export TF_VAR_APP_VERSION=${APP_VERSION}
+          make ${ENV}-apply
         '''
       }
     }
