@@ -11,6 +11,8 @@ pipeline {
 
     stage('Deployment') {
       steps{
+        buildName "TEST"
+        buildDescription "SAMPLE1"
         sh '''
           git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/${COMPONENT}
           cd ${COMPONENT}/terraform-mutable
