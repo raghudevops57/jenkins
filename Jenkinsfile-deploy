@@ -11,8 +11,11 @@ pipeline {
 
     stage('Deployment') {
       steps{
-        buildName "TEST"
-        buildDescription "SAMPLE1"
+        script {
+          addShortText background: 'yellow', color: 'black', borderColor: 'yellow', text: "${COMPONENT}"
+          addShortText background: 'yellow', color: 'black', borderColor: 'yellow', text: "${APP_VERSION}"
+          addShortText background: 'orange', color: 'black', borderColor: 'yellow', text: "${ENV}"
+        }
         sh '''
           git clone https://DevOps-Batches@dev.azure.com/DevOps-Batches/DevOps57/_git/${COMPONENT}
           cd ${COMPONENT}/terraform-mutable
